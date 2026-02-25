@@ -1,0 +1,353 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2639
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fnil\fcharset0 AppleColorEmoji;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww13440\viewh7800\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="pt-br">\
+<head>\
+<meta charset="UTF-8">\
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">\
+<title>Bodega da Terra</title>\
+\
+<style>\
+body\{\
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;\
+    margin:0;\
+    background:#f7f7f7;\
+\}\
+\
+.header\{\
+    background:#ea1d2c;\
+    color:white;\
+    padding:20px;\
+    text-align:center;\
+\}\
+\
+.container\{\
+    padding:15px;\
+    padding-bottom:90px;\
+\}\
+\
+.card\{\
+    background:white;\
+    border-radius:14px;\
+    padding:18px;\
+    margin-bottom:15px;\
+    box-shadow:0 4px 12px rgba(0,0,0,0.06);\
+\}\
+\
+button\{\
+    width:100%;\
+    padding:16px;\
+    border:none;\
+    border-radius:12px;\
+    font-size:16px;\
+    cursor:pointer;\
+    margin-bottom: 8px;\
+\}\
+\
+.primary\{\
+    background:#ea1d2c;\
+    color:white;\
+\}\
+\
+.secondary \{\
+    background: #e0e0e0;\
+    color: #333;\
+\}\
+\
+.whatsapp-btn \{\
+    background: #25D366;\
+    color: white;\
+    font-weight: bold;\
+\}\
+\
+.option\{\
+    padding:10px 0;\
+    font-size:15px;\
+\}\
+\
+.section\{ display:none; \}\
+.active\{ display:block; \}\
+\
+.footer\{\
+    position:fixed;\
+    bottom:0;\
+    left:0;\
+    width:100%;\
+    background:white;\
+    padding:10px;\
+    box-shadow:0 -3px 12px rgba(0,0,0,0.1);\
+    box-sizing: border-box;\
+\}\
+\
+/* Popup */\
+.popup\{\
+    position:fixed;\
+    top:0;\
+    left:0;\
+    width:100%;\
+    height:100%;\
+    background:rgba(0,0,0,0.6);\
+    display:none;\
+    justify-content:center;\
+    align-items:center;\
+    z-index: 1000;\
+\}\
+\
+.popup-content\{\
+    background:white;\
+    width:92%;\
+    max-width:420px;\
+    padding:20px;\
+    border-radius:14px;\
+    box-sizing: border-box;\
+\}\
+\
+textarea\{\
+    width:100%;\
+    height:160px;\
+    margin-bottom:10px;\
+    font-size:14px;\
+    padding: 8px;\
+    box-sizing: border-box;\
+    border: 1px solid #ccc;\
+    border-radius: 8px;\
+\}\
+</style>\
+</head>\
+\
+<body>\
+\
+<div class="header">\
+    <h2>BODEGA DA TERRA</h2>\
+    <small>Delivery 10h30 \'e0s 13h \'95 Sem taxa</small>\
+</div>\
+\
+<div class="container">\
+\
+<div id="home" class="section active">\
+    <div class="card">\
+        <h3>
+\f1 \uc0\u55356 \u57201 
+\f0  Quentinha P</h3>\
+        <p>1 prote\'edna + at\'e9 4 acompanhamentos</p>\
+        <button class="primary" onclick="abrirQuentinha('P')">R$ 20</button>\
+    </div>\
+\
+    <div class="card">\
+        <h3>
+\f1 \uc0\u55356 \u57201 
+\f0  Quentinha G</h3>\
+        <p>At\'e9 2 prote\'ednas + at\'e9 4 acompanhamentos</p>\
+        <button class="primary" onclick="abrirQuentinha('G')">R$ 25</button>\
+    </div>\
+\
+    <div class="card">\
+        <h3>
+\f1 \uc0\u55356 \u57213 \u65039 
+\f0  Executivo</h3>\
+        <p>1 prote\'edna + at\'e9 3 acompanhamentos</p>\
+        <button class="primary" onclick="mostrar('executivo')">R$ 30</button>\
+    </div>\
+</div>\
+\
+<div id="quentinha" class="section">\
+    <div class="card">\
+        <h3 id="tituloQ"></h3>\
+\
+        <h4>Prote\'ednas</h4>\
+        <div class="option"><label><input type="checkbox" class="proteinaQ"> Bisteca</label></div>\
+        <div class="option"><label><input type="checkbox" class="proteinaQ"> Peito de frango</label></div>\
+        <div class="option"><label><input type="checkbox" class="proteinaQ"> Lingui\'e7a de frango</label></div>\
+\
+        <h4>Acompanhamentos (m\'e1x 4)</h4>\
+        <div class="option"><label><input type="checkbox" class="acompQ"> Arroz</label></div>\
+        <div class="option"><label><input type="checkbox" class="acompQ"> Feij\'e3o preto</label></div>\
+        <div class="option"><label><input type="checkbox" class="acompQ"> Feij\'e3o marrom</label></div>\
+        <div class="option"><label><input type="checkbox" class="acompQ"> Macarr\'e3o alho e \'f3leo</label></div>\
+        <div class="option"><label><input type="checkbox" class="acompQ"> Macaxeira cozida</label></div>\
+        <div class="option"><label><input type="checkbox" class="acompQ"> Legumes cozidos</label></div>\
+        <div class="option"><label><input type="checkbox" class="acompQ"> Farofa</label></div>\
+\
+        <h4>Opcional gratuito</h4>\
+        <div class="option"><label><input type="checkbox" id="vinagreteExtra"> Vinagrete (gr\'e1tis)</label></div>\
+        \
+        <br>\
+        <button class="secondary" onclick="mostrar('home')">Voltar ao Menu</button>\
+    </div>\
+</div>\
+\
+<div id="executivo" class="section">\
+    <div class="card">\
+        <h3>Executivo</h3>\
+\
+        <h4>Prote\'edna (1)</h4>\
+        <div class="option"><label><input type="radio" name="proteinaE"> Bisteca</label></div>\
+        <div class="option"><label><input type="radio" name="proteinaE"> Peixe grelhado</label></div>\
+        <div class="option"><label><input type="radio" name="proteinaE"> Pa\'e7oca de carne de sol</label></div>\
+        <div class="option"><label><input type="radio" name="proteinaE"> Peito de frango</label></div>\
+\
+        <h4>Acompanhamentos (m\'e1x 3)</h4>\
+        <div class="option"><label><input type="checkbox" class="acompE"> Arroz branco</label></div>\
+        <div class="option"><label><input type="checkbox" class="acompE"> Arroz de leite</label></div>\
+        <div class="option"><label><input type="checkbox" class="acompE"> Feij\'e3o preto</label></div>\
+        <div class="option"><label><input type="checkbox" class="acompE"> Feij\'e3o carioca</label></div>\
+        <div class="option"><label><input type="checkbox" class="acompE"> Feij\'e3o verde com queijo coalho</label></div>\
+        <div class="option"><label><input type="checkbox" class="acompE"> Macaxeira cozida</label></div>\
+        <div class="option"><label><input type="checkbox" class="acompE"> Macaxeira frita</label></div>\
+        <div class="option"><label><input type="checkbox" class="acompE"> Batata frita</label></div>\
+\
+        <br>\
+        <button class="secondary" onclick="mostrar('home')">Voltar ao Menu</button>\
+    </div>\
+</div>\
+\
+</div>\
+\
+<div class="footer">\
+    <button class="primary" onclick="gerarPedido()">Ver Resumo do Pedido</button>\
+</div>\
+\
+<div class="popup" id="popup">\
+    <div class="popup-content">\
+        <h3>Resumo do Pedido</h3>\
+        <textarea id="resumoPedido" readonly></textarea>\
+        <button class="whatsapp-btn" onclick="enviarWhatsApp()">
+\f1 \uc0\u55357 \u56562 
+\f0  Enviar para o WhatsApp</button>\
+        <button class="primary" onclick="copiarPedido()">Copiar Pedido (Manual)</button>\
+        <button class="secondary" onclick="fecharPopup()">Voltar e Editar</button>\
+    </div>\
+</div>\
+\
+<script>\
+let tipoAtual = "";\
+\
+function mostrar(id)\{\
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));\
+    document.getElementById(id).classList.add('active');\
+\}\
+\
+function abrirQuentinha(tipo)\{\
+    tipoAtual = tipo;\
+    mostrar('quentinha');\
+    document.getElementById("tituloQ").innerText =\
+    tipo==="P" ? "Quentinha P \'96 R$20" : "Quentinha G \'96 R$25";\
+\}\
+\
+document.querySelectorAll(".proteinaQ").forEach(box=>\{\
+    box.addEventListener("change",function()\{\
+        let max = tipoAtual==="P" ? 1 : 2;\
+        if(document.querySelectorAll(".proteinaQ:checked").length>max)\{\
+            alert("M\'e1ximo permitido: " + max + " prote\'edna(s).");\
+            this.checked=false;\
+        \}\
+    \});\
+\});\
+\
+document.querySelectorAll(".acompQ").forEach(box=>\{\
+    box.addEventListener("change",function()\{\
+        if(document.querySelectorAll(".acompQ:checked").length>4)\{\
+            alert("M\'e1ximo de 4 acompanhamentos.");\
+            this.checked=false;\
+        \}\
+    \});\
+\});\
+\
+document.querySelectorAll(".acompE").forEach(box=>\{\
+    box.addEventListener("change",function()\{\
+        if(document.querySelectorAll(".acompE:checked").length>3)\{\
+            alert("M\'e1ximo de 3 acompanhamentos.");\
+            this.checked=false;\
+        \}\
+    \});\
+\});\
+\
+function gerarPedido()\{\
+    let texto = "";\
+\
+    if(document.getElementById("quentinha").classList.contains("active"))\{\
+        texto += tipoAtual==="P" ? "
+\f1 \uc0\u55356 \u57201 
+\f0  *Quentinha P*\\n" : "
+\f1 \uc0\u55356 \u57201 
+\f0  *Quentinha G*\\n";\
+        \
+        let proteinas = [...document.querySelectorAll(".proteinaQ:checked")].map(p=>p.parentElement.innerText);\
+        let acomp = [...document.querySelectorAll(".acompQ:checked")].map(a=>a.parentElement.innerText);\
+\
+        texto += "Prote\'edna(s): " + (proteinas.length > 0 ? proteinas.join(", ") : "Nenhuma") + "\\n";\
+        texto += "Acompanhamentos: " + (acomp.length > 0 ? acomp.join(", ") : "Nenhum") + "\\n";\
+\
+        if(document.getElementById("vinagreteExtra").checked)\{\
+            texto += "Extra: Vinagrete (gr\'e1tis)\\n";\
+        \}\
+    \} \
+    else if(document.getElementById("executivo").classList.contains("active"))\{\
+        texto += "
+\f1 \uc0\u55356 \u57213 \u65039 
+\f0  *Executivo*\\n";\
+        let prot = document.querySelector("input[name='proteinaE']:checked");\
+        let acomp = [...document.querySelectorAll(".acompE:checked")].map(a=>a.parentElement.innerText);\
+\
+        texto += "Prote\'edna: " + (prot ? prot.parentElement.innerText : "Nenhuma") + "\\n";\
+        texto += "Acompanhamentos: " + (acomp.length > 0 ? acomp.join(", ") : "Nenhum") + "\\n";\
+    \} else \{\
+        alert("Por favor, selecione uma Quentinha ou Executivo antes de finalizar.");\
+        return;\
+    \}\
+\
+    document.getElementById("resumoPedido").value = texto;\
+    document.getElementById("popup").style.display="flex";\
+\}\
+\
+// NOVA FUN\'c7\'c3O DO WHATSAPP\
+function enviarWhatsApp() \{\
+    let texto = document.getElementById("resumoPedido").value;\
+    \
+    // ATEN\'c7\'c3O: COLOQUE SEU N\'daMERO AQUI (com 55, DDD e o n\'famero)\
+    let numeroWhatsApp = "5584988131606"; \
+    \
+    let textoCodificado = encodeURIComponent(texto);\
+    let link = "https://wa.me/" + numeroWhatsApp + "?text=" + textoCodificado;\
+    \
+    window.open(link, '_blank');\
+\}\
+\
+function copiarPedido()\{\
+    let texto = document.getElementById("resumoPedido").value;\
+\
+    if(navigator.clipboard && window.isSecureContext)\{\
+        navigator.clipboard.writeText(texto).then(function()\{\
+            alert("Pedido copiado! Agora \'e9 s\'f3 colar.");\
+        \}).catch(function() \{\
+            copiarFallback();\
+        \});\
+    \} else \{\
+        copiarFallback();\
+    \}\
+\}\
+\
+function copiarFallback() \{\
+    let textarea = document.getElementById("resumoPedido");\
+    textarea.select();\
+    textarea.setSelectionRange(0, 99999); \
+    try \{\
+        document.execCommand("copy");\
+        alert("Pedido copiado!");\
+    \} catch (err) \{\
+        alert("N\'e3o foi poss\'edvel copiar automaticamente.");\
+    \}\
+\}\
+\
+function fecharPopup()\{\
+    document.getElementById("popup").style.display="none";\
+\}\
+</script>\
+\
+</body>\
+</html>}
